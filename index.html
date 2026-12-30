@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XSTK · Bài giảng</title>
+<style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#172e49;background:#eef3f8;--ink:#172e49;--blue:#2463bb;--line:#d7e1ec}
+*{box-sizing:border-box}body{margin:0}button,input,a{font:inherit}button,a,input{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e3a92b}
+.shell{display:grid;grid-template-columns:340px minmax(0,1fr);height:100dvh}aside{display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);min-height:0}
+.brand{padding:28px 25px 20px;background:#172e49;color:white}.brand h1{font-size:29px;line-height:1.15;font-weight:650;margin:0 0 12px}.brand p{font-size:14px;color:#bdcee1;margin:0;line-height:1.6}
+.search{padding:18px 20px 12px}.search label{display:block;font-size:13px;margin-bottom:7px}.search input{width:100%;padding:11px 12px;border:1px solid #b7c8d9;border-radius:6px;background:#f8fafc}.count{padding:0 22px 12px;color:#52677e;font-size:13px}
+nav{overflow:auto;flex:1;padding:0 10px 16px}.lesson{display:grid;grid-template-columns:36px 1fr;gap:10px;width:100%;border:0;text-align:left;background:transparent;color:var(--ink);padding:12px;border-radius:6px;cursor:pointer;margin:2px 0}.lesson:hover{background:#edf3fb}.lesson[aria-current=true]{background:#e1ecfc;color:#154b95;box-shadow:inset 3px 0 var(--blue)}.num{font-size:21px;font-weight:650;color:#647c95}.lesson[aria-current=true] .num{color:#2463bb}.name{font-size:14px;line-height:1.45;font-weight:600}.meta{font-size:12px;font-weight:400;color:#657a90;margin-top:4px}.missing{margin:8px 12px;padding:12px;border:1px dashed #c5cfd9;border-radius:6px;font-size:13px;line-height:1.5;color:#64748b}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 30px;background:#fff;border-bottom:1px solid var(--line)}.heading small{display:block;color:#60758c;font-size:13px;margin-bottom:6px}.heading h2{margin:0;font-size:21px;line-height:1.35;font-weight:650}.actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.actions a,.actions button{border:1px solid #b9cadd;border-radius:6px;background:#fff;color:var(--ink);padding:10px 13px;text-decoration:none;font-size:14px;cursor:pointer}.actions a{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.35;cursor:default}.reader{flex:1;min-height:0;padding:18px 24px 0}iframe{width:100%;height:100%;border:1px solid #bdcbd9;border-radius:5px;background:white}.footer{padding:10px 25px 12px;color:#60758c;font-size:12px;line-height:1.5}.empty{padding:20px;font-size:14px;color:#52677e}
+@media(max-width:850px){.shell{grid-template-columns:265px minmax(0,1fr)}.toolbar{padding:16px;align-items:flex-start;flex-direction:column;gap:12px}.brand{padding:22px 20px}.brand h1{font-size:26px}.reader{padding:12px 12px 0}}
+@media(max-width:600px){.shell{display:flex;flex-direction:column;height:auto;min-height:100dvh}aside{border-right:0}.brand{padding:20px}.brand h1{font-size:26px;margin-bottom:6px}.brand p{font-size:13px}.search{padding-top:12px}nav{max-height:235px}.count{padding-bottom:5px}main{min-height:85dvh}.reader{height:65dvh;flex:auto}.heading h2{font-size:19px}.actions{flex-wrap:wrap}.footer{padding:10px 14px}}
+</style></head><body>
+<div class="shell"><aside><header class="brand"><h1>Xác suất<br>thống kê</h1><p>UET.MAT1052<br>Thư viện bài giảng theo tuần</p></header>
+<div class="search"><label for="search">Tìm tuần hoặc chủ đề</label><input id="search" type="search" placeholder="Ví dụ: tuần 06, kiểm định…" autocomplete="off"></div>
+<div class="count">15 tài liệu có sẵn · Thiếu tuần 08</div><nav id="lessons" aria-label="Bài giảng theo tuần"></nav></aside>
+<main><header class="toolbar"><div class="heading"><small id="info"></small><h2 id="title"></h2></div><div class="actions"><button id="prev" aria-label="Bài trước">← Trước</button><button id="next" aria-label="Bài tiếp">Sau →</button><a id="open" target="_blank" rel="noopener">Mở PDF riêng</a></div></header>
+<div class="reader"><iframe id="pdf" title="Nội dung bài giảng Xác suất thống kê"></iframe></div>
+<footer class="footer">Nếu khung đọc không hiển thị, chọn “Mở PDF riêng”. Tuần 00 là phần giới thiệu học phần.</footer></main></div>
+<script>
+const data=[{"week": 0, "title": "Giới thiệu học phần", "pages": 24, "url": "files/week00.pdf"}, {"week": 1, "title": "Các câu hỏi và dữ liệu", "pages": 56, "url": "files/week01.pdf"}, {"week": 2, "title": "Tóm tắt dữ liệu (1/3)", "pages": 114, "url": "files/week02.pdf"}, {"week": 3, "title": "Tóm tắt dữ liệu (2/3)", "pages": 93, "url": "files/week03.pdf"}, {"week": 4, "title": "Tóm tắt dữ liệu (3/3)", "pages": 99, "url": "files/week04.pdf"}, {"week": 5, "title": "Khái quát dữ liệu (1/7)", "pages": 93, "url": "files/week05.pdf"}, {"week": 6, "title": "Phân phối xác suất và biến ngẫu nhiên rời rạc", "pages": 80, "url": "files/week06.pdf"}, {"week": 7, "title": "Kỳ vọng, phương sai và các định lý giới hạn", "pages": 94, "url": "files/week07.pdf"}, {"week": 9, "title": "Từ mẫu đến tổng thể và ước lượng tham số", "pages": 97, "url": "files/week09.pdf"}, {"week": 10, "title": "Bootstrap và mở đầu kiểm định giả thuyết", "pages": 112, "url": "files/week10.pdf"}, {"week": 11, "title": "Kiểm định một trung bình, hai mẫu và χ²", "pages": 93, "url": "files/week11.pdf"}, {"week": 12, "title": "Quan hệ nhân quả", "pages": 58, "url": "files/week12.pdf"}, {"week": 13, "title": "Thiết kế thí nghiệm", "pages": 74, "url": "files/week13.pdf"}, {"week": 14, "title": "Đánh giá và cải thiện dự đoán", "pages": 77, "url": "files/week14.pdf"}, {"week": 15, "title": "Dự đoán, quá khớp và phân loại", "pages": 50, "url": "files/week15.pdf"}];
+const $=id=>document.getElementById(id);
+const normalize=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
+let current=0;
+function render(){
+ const q=normalize($('search').value.trim());let hits=0;
+ $('lessons').replaceChildren();
+ data.forEach((item,i)=>{
+  const label=`Tuần ${String(item.week).padStart(2,'0')} ${item.title}`;
+  if(q&&!normalize(label).includes(q))return;
+  hits++;
+  const b=document.createElement('button');b.className='lesson';b.setAttribute('aria-current',String(i===current));b.setAttribute('aria-label',label);
+  const num=document.createElement('span');num.className='num';num.textContent=String(item.week).padStart(2,'0');
+  const detail=document.createElement('span');detail.className='name';detail.textContent=item.title;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=`Tuần ${String(item.week).padStart(2,'0')} · ${item.pages} trang`;detail.append(meta);b.append(num,detail);b.onclick=()=>select(i);$('lessons').append(b);
+ });
+ if(!hits){const p=document.createElement('p');p.className='empty';p.textContent='Không tìm thấy bài phù hợp. Thử số tuần hoặc từ khóa khác.';$('lessons').append(p)}
+ if(!q){const p=document.createElement('p');p.className='missing';p.textContent='Tuần 08 · Chưa tìm thấy file trong bộ tài liệu trên máy.';$('lessons').append(p)}
+}
+function select(i){
+ current=i;const item=data[i];$('info').textContent=`Tuần ${String(item.week).padStart(2,'0')} / ${item.pages} trang`;
+ $('title').textContent=item.title;$('pdf').src=item.url+'#view=FitH';$('open').href=item.url;
+ $('prev').disabled=i===0;$('next').disabled=i===data.length-1;
+ history.replaceState(null,'',`#tuan-${String(item.week).padStart(2,'0')}`);render();
+}
+$('search').oninput=render;$('prev').onclick=()=>select(current-1);$('next').onclick=()=>select(current+1);
+const initial=data.findIndex(x=>`#tuan-${String(x.week).padStart(2,'0')}`===location.hash);select(initial<0?0:initial);
+</script></body></html>
